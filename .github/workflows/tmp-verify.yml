@@ -1,0 +1,19 @@
+name: tmp-verify
+on: {push: {branches: [ci-tmp]}}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 3}
+      - uses: astral-sh/setup-uv@v6
+        with: {python-version: "3.12"}
+      - run: uv sync --locked
+      - name: new tests fail without the fix
+        run: |
+          git show HEAD~2:toqito/channels/realignment.py > toqito/channels/realignment.py
+          ! uv run pytest -q toqito/channels/tests/test_realignment.py
+          git restore toqito/channels/realignment.py
+      - run: uv run pytest -q toqito --cov=toqito.channels.realignment --cov-report=term-missing
+      - run: uv run ruff check && uv run ruff format --check
+      - run: uv sync --group docs && uv run mkdocs build -f docs/mkdocs.yml
