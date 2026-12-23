@@ -5,13 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with: {fetch-depth: 3}
+        with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {python-version: "3.12"}
       - run: uv sync
       - name: new tests fail without the fix
         run: |
-          git show HEAD~2:toqito/channels/realignment.py > toqito/channels/realignment.py
+          git fetch -q https://github.com/vprusso/toqito master && git show FETCH_HEAD:toqito/channels/realignment.py > toqito/channels/realignment.py
           ! uv run pytest -q toqito/channels/tests/test_realignment.py
           git restore toqito/channels/realignment.py
       - run: uv run pytest -q toqito --cov=toqito.channels.realignment --cov-report=term-missing
