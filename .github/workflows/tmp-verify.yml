@@ -14,6 +14,7 @@ jobs:
           git fetch -q https://github.com/vprusso/toqito master && git show FETCH_HEAD:toqito/channels/realignment.py > toqito/channels/realignment.py
           ! uv run pytest -q toqito/channels/tests/test_realignment.py
           git restore toqito/channels/realignment.py
-      - run: uv run pytest -q toqito --cov=toqito.channels.realignment --cov-report=term-missing
+      - run: uv run pytest -q toqito -n auto
+      - run: uv run coverage run -m pytest -q toqito/channels/tests/test_realignment.py && uv run coverage report -m --include=toqito/channels/realignment.py
       - run: uv run ruff check && uv run ruff format --check
       - run: uv sync --group docs && uv run mkdocs build -f docs/mkdocs.yml
