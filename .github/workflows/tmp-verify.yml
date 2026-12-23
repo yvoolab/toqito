@@ -17,4 +17,4 @@ jobs:
       - run: uv run pytest -q toqito -n auto
       - run: uv run coverage run -m pytest -q toqito/channels/tests/test_realignment.py && uv run coverage report -m --include=toqito/channels/realignment.py
       - run: uv run --group lint ruff check && uv run --group lint ruff format --check
-      - run: uv sync --group docs && uv run mkdocs build -f docs/mkdocs.yml
+      - run: uv sync --group docs && cd docs && uv run mkdocs build
