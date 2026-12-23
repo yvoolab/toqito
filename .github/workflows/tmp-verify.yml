@@ -8,7 +8,7 @@ jobs:
         with: {fetch-depth: 3}
       - uses: astral-sh/setup-uv@v6
         with: {python-version: "3.12"}
-      - run: uv sync --locked
+      - run: uv sync
       - name: new tests fail without the fix
         run: |
           git show HEAD~2:toqito/channels/realignment.py > toqito/channels/realignment.py
